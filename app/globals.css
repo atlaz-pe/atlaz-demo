@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #f0303a;
+  --color-brand-dark: #c81e28;
+  --color-ink: #121216;
+  --color-ink-soft: #5f5f6b;
+  --color-ink-faint: #9a9aa6;
+  --color-line: #e7e7ec;
+  --color-soft: #f3f3f6;
+  --color-canvas: #f7f7f9;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Impresión: solo el ticket del comprobante */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #ticket,
+  #ticket * {
+    visibility: visible;
+  }
+  #ticket {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border: none;
+  }
+}
