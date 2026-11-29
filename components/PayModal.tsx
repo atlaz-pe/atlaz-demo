@@ -49,15 +49,15 @@ export function PayModal({
       {editableAmount ? (
         <Field label="Monto a cobrar" hint={`Saldo pendiente: ${money(amount)}`}>
           <div className="flex gap-2">
-            <input className={inputCls} inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value.replace(/[^\d.]/g, ""))} />
+            <input id="pay-amount" className={cn(inputCls, "font-mono")} inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value.replace(/[^\d.]/g, ""))} />
             <Button onClick={() => setValue(amount.toFixed(2))}>Total</Button>
             <Button onClick={() => setValue((amount / 2).toFixed(2))}>50%</Button>
           </div>
         </Field>
       ) : (
-        <div className="rounded-2xl bg-soft p-4 text-center">
+        <div className="rounded-md bg-canvas p-4 text-center ring-1 ring-line">
           <p className="text-sm text-ink-soft">Total a cobrar</p>
-          <p className="text-3xl font-extrabold tabular-nums text-ink">{money(amount)}</p>
+          <p className="font-mono text-3xl font-bold tabular-nums text-ink-strong">{money(amount)}</p>
         </div>
       )}
       <div className="mt-4 grid grid-cols-4 gap-2">
@@ -65,10 +65,7 @@ export function PayModal({
           <button
             key={v}
             onClick={() => setPayment(v)}
-            className={cn(
-              "flex h-16 flex-col items-center justify-center gap-1 rounded-xl text-xs font-semibold ring-1 transition",
-              payment === v ? "bg-brand/5 text-brand ring-2 ring-brand" : "bg-white text-ink-soft ring-line",
-            )}
+            className={cn("flex h-16 flex-col items-center justify-center gap-1 rounded-md text-xs font-semibold ring-1 transition", payment === v ? "bg-accent/15 text-ink-strong ring-2 ring-accent" : "bg-surface-2 text-ink-soft ring-line")}
           >
             {icon}
             {l}

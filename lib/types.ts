@@ -1,6 +1,6 @@
 export type Rubro = "ferreteria" | "gimnasio" | "veterinaria";
 export type Role = "dueno" | "cajero";
-export type View = "dashboard" | "pos" | "clientes" | "inventario" | "historial";
+export type View = "pos" | "clientes" | "inventario" | "caja" | "historial";
 export type PaymentMethod = "efectivo" | "yape" | "plin" | "tarjeta";
 export type DocType = "boleta" | "factura";
 export type ItemKind = "producto" | "servicio" | "plan";
@@ -10,6 +10,8 @@ export interface Business {
   ruc: string;
   address: string;
   phone: string;
+  /** Celular del dueño, para mandarle el cierre de caja */
+  ownerPhone: string;
 }
 
 export interface Product {
@@ -27,25 +29,34 @@ export interface Product {
   minStock: number;
   /** Días que extiende la membresía (planes de gimnasio) */
   durationDays?: number;
-  /** Fecha de vencimiento del lote (ISO yyyy-mm-dd) */
-  expiry?: string;
+}
+
+export interface PurchaseRecord {
+  date: string; // ISO yyyy-mm-dd
+  detail: string;
+  total: number;
 }
 
 export interface Client {
   id: string;
   name: string;
-  docType: "DNI" | "RUC" | "CE" | "-";
+  docType: "DNI" | "RUC" | "-";
   docNumber: string;
   phone: string;
   address?: string;
-  /** Plan, crédito o cita según el rubro */
+  /** Plan (gimnasio), próxima atención (veterinaria) o condición de crédito (ferretería) */
   concept: string;
   /** Producto que se cobra al renovar / atender */
   renewProductId?: string;
-  /** Fin de membresía, fecha de cita o fecha límite de pago (ISO) */
+  /** Fin de membresía, próxima cita o fecha límite de pago (ISO yyyy-mm-dd) */
   dueDate: string;
   balance: number;
-  pet?: { name: string; breed: string };
+  /** Veterinaria */
+  pet?: { name: string; breed: string; species: "Perro" | "Gato" };
+  lastService?: { name: string; date: string };
+  /** Ferretería */
+  creditLimit?: number;
+  history?: PurchaseRecord[];
 }
 
 export interface SaleItem {
@@ -72,10 +83,14 @@ export interface Receipt {
   date: string; // ISO con hora
   client: ReceiptClient;
   items: SaleItem[];
+  /** Descuento en soles (sobre el precio con IGV) */
+  discount: number;
   subtotal: number;
   igv: number;
   total: number;
   payment: PaymentMethod;
+  /** Efectivo recibido (para el vuelto) */
+  received?: number;
   status: ReceiptStatus;
   hash: string;
   cashier: Role;
@@ -90,6 +105,7 @@ export interface Merma {
   reason: string;
   date: string;
   costLoss: number;
+  by: Role;
 }
 
 /** Abono / cobro de deuda (fiado, crédito o saldo pendiente) */
@@ -102,6 +118,20 @@ export interface Abono {
   date: string;
 }
 
+/** Gasto chico pagado con el efectivo de la caja */
+export interface Expense {
+  id: string;
+  concept: string;
+  amount: number;
+  date: string;
+}
+
+export interface Shift {
+  openedAt: string;
+  openingCash: number;
+  closedAt?: string;
+}
+
 export interface BusinessState {
   business: Business;
   products: Product[];
@@ -109,6 +139,8 @@ export interface BusinessState {
   receipts: Receipt[];
   mermas: Merma[];
   abonos: Abono[];
+  expenses: Expense[];
+  shift: Shift;
   counters: { boleta: number; factura: number };
 }
 
