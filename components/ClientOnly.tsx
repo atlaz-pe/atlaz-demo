@@ -6,7 +6,7 @@ import dynamic from "next/dynamic";
 const DemoApp = dynamic(() => import("./DemoApp"), {
   ssr: false,
   loading: () => (
-    <div className="grid min-h-dvh place-items-center bg-canvas font-mono text-sm text-ink-soft">&gt; cargando atlaz-demo…</div>
+    <div className="grid min-h-dvh place-items-center bg-canvas text-sm font-semibold text-ink-soft">Cargando demo Atlaz…</div>
   ),
 });
 

@@ -1,70 +1,25 @@
 @import "tailwindcss";
 
-/* Tema "Dark+" de VS Code. El rojo Atlaz solo se usa en el logo y la firma. */
 @theme {
-  --color-canvas: #1e1e1e; /* editor */
-  --color-surface: #252526; /* barra lateral, tarjetas */
-  --color-surface-2: #2d2d2d; /* pestañas inactivas, entradas */
-  --color-hover: #2a2d2e;
-  --color-input: #3c3c3c;
-  --color-line: #3c3c3c;
-  --color-titlebar: #3c3c3c;
-  --color-activity: #333333;
-  --color-ink: #cccccc;
-  --color-ink-strong: #f3f3f3;
-  --color-ink-soft: #9d9d9d;
-  --color-ink-faint: #6e7681;
-  --color-brand: #0e639c; /* botón principal de VS Code */
-  --color-brand-dark: #1177bb;
-  --color-accent: #007acc; /* barra de estado y foco */
-  --color-atlaz: #f0303a;
-  /* estados */
-  --color-ok: #89d185;
-  --color-warn: #cca700;
-  --color-warn-text: #e2c08d;
-  --color-err: #f14c4c;
-  --color-err-text: #f48771;
-  --color-info: #3794ff;
-  /* sintaxis */
-  --color-syn-kw: #569cd6;
-  --color-syn-fn: #dcdcaa;
-  --color-syn-type: #4ec9b0;
-  --color-syn-str: #ce9178;
-  --color-syn-num: #b5cea8;
-  --color-syn-com: #6a9955;
-  --color-syn-var: #9cdcfe;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", system-ui, Ubuntu, "Droid Sans", sans-serif;
-  --font-mono: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+  --color-brand: #f0303a;
+  --color-brand-dark: #c81e28;
+  --color-ink: #121216;
+  --color-ink-soft: #5f5f6b;
+  --color-ink-faint: #9a9aa6;
+  --color-line: #e7e7ec;
+  --color-soft: #f3f3f6;
+  --color-canvas: #f7f7f9;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 html {
   -webkit-tap-highlight-color: transparent;
-  color-scheme: dark;
 }
 
 body {
   background: var(--color-canvas);
   color: var(--color-ink);
   font-family: var(--font-sans);
-}
-
-/* Barras de desplazamiento al estilo VS Code */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #424242 transparent;
-}
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-::-webkit-scrollbar-thumb {
-  background: #4242427a;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #4f4f4f;
-}
-::selection {
-  background: #264f78;
 }
 
 /* Impresión: solo el ticket del comprobante */

@@ -57,7 +57,7 @@ export const paymentLabel: Record<PaymentMethod, string> = {
 };
 
 export function docNumber(r: Pick<Receipt, "serie" | "number">) {
-  return `${r.serie}-${String(r.number).padStart(5, "0")}`;
+  return `${r.serie}-${String(r.number).padStart(8, "0")}`;
 }
 
 /** Generador pseudoaleatorio con semilla (datos de ejemplo estables). */
@@ -97,16 +97,15 @@ export type ClientStatus = "activo" | "por_vencer" | "vencido";
 
 export function clientStatus(c: Client, today: string): { status: ClientStatus; days: number } {
   const days = daysBetween(today, c.dueDate);
-  // Rojo: ya pasó la fecha (o debe y vence hoy). Ámbar: vence pronto o tiene deuda aún vigente. Verde: al día.
-  if (days < 0 || (c.balance > 0 && days <= 0)) return { status: "vencido", days };
-  if (days <= 5 || c.balance > 0) return { status: "por_vencer", days };
+  if (c.balance > 0 || days < 0) return { status: "vencido", days };
+  if (days <= 5) return { status: "por_vencer", days };
   return { status: "activo", days };
 }
 
 export const statusLabel: Record<ClientStatus, string> = {
   activo: "Activo",
   por_vencer: "Por vencer",
-  vencido: "Vencido / Deuda",
+  vencido: "Vencido / Con deuda",
 };
 
 /* ---------- Inventario ---------- */
@@ -138,22 +137,23 @@ export function reminderText(rubro: Rubro, c: Client, businessName: string, toda
   const n = firstName(c.name);
   if (rubro === "gimnasio") {
     if (status === "vencido")
-      return `Hola ${n} 💪, te saluda ${businessName}. Tu plan "${c.concept}" venció el ${formatDate(c.dueDate)} (hace ${Math.abs(days)} día(s))${c.balance > 0 ? ` y tienes un saldo de ${money(c.balance)}` : ""}. Renueva hoy por Yape o Plin y sigue entrenando 🔥`;
+      return `Hola ${n} 💪, te saluda ${businessName}. Tu plan "${c.concept}" venció hace ${Math.abs(days)} día(s)${c.balance > 0 ? ` y tienes un saldo de ${money(c.balance)}` : ""}. ¡Renueva hoy por Yape o Plin y sigue entrenando! 🔥`;
     if (status === "por_vencer")
-      return `Hola ${n} 💪, te saluda ${businessName}. Tu plan "${c.concept}" vence el ${formatDate(c.dueDate)} (en ${days} día(s)). Renueva a tiempo y no pierdas tu ritmo. ¡Te esperamos! 🏋️`;
+      return `Hola ${n} 💪, te saluda ${businessName}. Tu plan "${c.concept}" vence en ${days} día(s) (${formatDate(c.dueDate)}). Renueva a tiempo y no pierdas tu ritmo. ¡Te esperamos! 🏋️`;
     return `Hola ${n} 💪, te saluda ${businessName}. Tu plan está activo hasta el ${formatDate(c.dueDate)}. ¡Nos vemos en el gym! 🔥`;
   }
   if (rubro === "veterinaria") {
     const pet = c.pet ? c.pet.name : "tu mascota";
     if (c.balance > 0)
-      return `Hola ${n} 🐾, te saluda ${businessName}. Tienes un saldo pendiente de ${money(c.balance)} por la atención de ${pet}. Puedes pagar por Yape o Plin. ¡Gracias!`;
+      return `Hola ${n} 🐾, te saluda ${businessName}. Te recordamos que tienes un saldo pendiente de ${money(c.balance)} por la atención de ${pet}. Puedes pagar por Yape o Plin. ¡Gracias!`;
     if (status === "vencido")
-      return `Hola ${n} 🐾, te saluda ${businessName}. ${pet} tenía programado "${c.concept}" el ${formatDate(c.dueDate)}. ¿Te ayudamos a reprogramar la cita? 🐶🐱`;
-    return `Hola ${n} 🐾, te saluda ${businessName}. Te recordamos que ${pet} tiene "${c.concept}" el ${formatDate(c.dueDate)}. ¡Te esperamos!`;
+      return `Hola ${n} 🐾, te saluda ${businessName}. La cita de ${pet} (${c.concept}) estaba programada para el ${formatDate(c.dueDate)}. ¿Te ayudamos a reprogramarla? 🐶🐱`;
+    return `Hola ${n} 🐾, te saluda ${businessName}. Te recordamos la cita de ${pet}: ${c.concept} el ${formatDate(c.dueDate)}. ¡Te esperamos!`;
   }
+  // ferretería
   if (c.balance > 0)
-    return `Hola ${n} 👷, te saluda ${businessName}. Tienes un saldo pendiente de ${money(c.balance)} (${c.concept}) con fecha de pago ${formatDate(c.dueDate)}. Puedes abonar por Yape, Plin o transferencia. ¡Gracias por tu preferencia!`;
-  return `Hola ${n} 👷, te saluda ${businessName}. ¡Gracias por tu compra! Tenemos cemento, fierro y pinturas en stock. Haz tu pedido por aquí y te lo separamos 🧱`;
+    return `Hola ${n} 👷, te saluda ${businessName}. Te recordamos que tienes un saldo pendiente de ${money(c.balance)} (${c.concept}), con fecha de pago ${formatDate(c.dueDate)}. Puedes abonar por Yape, Plin o transferencia. ¡Gracias por tu preferencia!`;
+  return `Hola ${n} 👷, te saluda ${businessName}. ¡Gracias por tu compra! Tenemos cemento, fierro y pinturas con stock disponible. Haz tu pedido por aquí y te lo separamos. 🧱`;
 }
 
 /* ---------- Exportación ---------- */
@@ -164,7 +164,6 @@ export function receiptsToCsv(receipts: Receipt[], businessName: string) {
     "Numero",
     "Doc Cliente",
     "Cliente",
-    "Descuento",
     "Op. Gravada",
     "IGV",
     "Total",
@@ -180,7 +179,6 @@ export function receiptsToCsv(receipts: Receipt[], businessName: string) {
       docNumber(r),
       r.client.docNumber || "-",
       r.client.name,
-      (r.discount ?? 0).toFixed(2),
       r.subtotal.toFixed(2),
       r.igv.toFixed(2),
       r.total.toFixed(2),

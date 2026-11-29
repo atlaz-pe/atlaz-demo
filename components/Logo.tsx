@@ -10,13 +10,3 @@ export function Logo({ className }: { className?: string }) {
     </svg>
   );
 }
-
-/** Firma discreta para pie de página y comprobantes. */
-export function Signature({ className }: { className?: string }) {
-  return (
-    <p className={className}>
-      Sistema desarrollado por <span className="font-semibold text-ink-strong">atla</span>
-      <span className="font-semibold text-atlaz">z</span>
-    </p>
-  );
-}

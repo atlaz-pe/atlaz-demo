@@ -10,17 +10,6 @@ export interface LookupResult {
 }
 
 const DNI: Record<string, string> = {
-  "45891234": "María Torres Huamán",
-  "43567891": "Rosa Ccama Inga",
-  "46782345": "Luis Paredes Soto",
-  "70985432": "Jhon Cárdenas Vera",
-  "72456789": "Milagros Quispe Rojas",
-  "73214568": "Renzo Alvarado Lima",
-  "76987123": "Fiorella Castro Ruiz",
-  "45678912": "Carmen Rojas Díaz",
-  "70123456": "Andrés Villanueva Paz",
-  "41239876": "Patricia Núñez Ramos",
-  "73456128": "Gabriel Soto Medina",
   "45127890": "Carlos Quispe Mamani",
   "41236587": "María Huamán Torres",
   "70112233": "Pedro Chávez Ríos",
@@ -38,10 +27,8 @@ const DNI: Record<string, string> = {
 };
 
 const RUC: Record<string, LookupResult> = {
-  "20601234561": { name: "Constructora Rímac SAC", address: "Av. Elmer Faucett 2850, Callao" },
-  "20609988771": { name: "Servicios Generales Bocanegra SAC", address: "Av. Bocanegra 560, Callao" },
   "20512345678": { name: "Constructora Los Andes EIRL", address: "Av. Universitaria 1520, Comas, Lima" },
-  "20605544332": { name: "Inversiones Gambetta EIRL", address: "Av. Néstor Gambetta 3100, Callao" },
+  "20605544332": { name: "Inversiones Rímac SAC", address: "Jr. Huánuco 455, Rímac, Lima" },
   "20601122334": { name: "Inversiones Kallpa SAC", address: "Av. Javier Prado Este 2450, San Borja, Lima" },
   "20100047218": { name: "Distribuidora Andina del Perú SAC", address: "Av. Argentina 3250, Callao" },
 };
@@ -75,9 +62,5 @@ export function lookupDocument(doc: string): LookupResult | null {
   return null;
 }
 
-/** Botones de prueba rápida del punto de venta */
-export const QUICK_CLIENTS = [
-  { label: "Cliente General", doc: "" },
-  { label: "Constructora Rímac SAC", doc: "20601234561" },
-  { label: "María Torres", doc: "45891234" },
-] as const;
+export const EXAMPLE_DNI = "45127890";
+export const EXAMPLE_RUC = "20512345678";
